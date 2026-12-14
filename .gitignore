@@ -1,0 +1,48 @@
+# ImpactLens AI — .gitignore
+# ==========================
+
+# Environment & Secrets
+.env
+.env.local
+.env.production
+*.key
+secrets.toml
+.streamlit/secrets.toml
+
+# Database
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads (user-generated content)
+uploads/
+temp_uploads/
+
+# Logs
+*.log
+logs/

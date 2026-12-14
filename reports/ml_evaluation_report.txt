@@ -1,0 +1,66 @@
+======================================================================
+IMPACTLENS AI — CSR IMPACT PREDICTION ML EVALUATION REPORT
+======================================================================
+Generated At: 2026-09-04 09:54:22
+
+1. DATASET SUMMARY
+----------------------------------------------------------------------
+Total Dataset Size: 3000 rows
+Training Set Size (80%): 2400 rows
+Test Set Size (20%): 600 rows
+Target Variable: impact_score (Range: 0 - 100)
+
+2. DATA LEAKAGE PREVENTION
+----------------------------------------------------------------------
+Intentionally Excluded Post-Project Features:
+  - budget_utilization
+  - completion_rate
+  - beneficiary_reach_rate
+
+3. FEATURE ENGINEERING & ENCODING
+----------------------------------------------------------------------
+Total Features Used: 38
+Features List: requested_budget, beneficiaries, duration_months, need_score, existing_csr_funding, ngo_experience_years, past_ngo_success_rate, evidence_quality_num, execution_risk_num, region_type_num, beneficiaries_per_lakh, budget_per_beneficiary, experience_risk_interaction, need_funding_gap, log_requested_budget, log_beneficiaries, sector_Clean Water, sector_Education, sector_Environment, sector_Healthcare, sector_Rural Development, sector_Skill Development, sector_Women Empowerment, district_Chengalpattu, district_Chennai, district_Coimbatore, district_Cuddalore, district_Dharmapuri, district_Madurai, district_Nagapattinam, district_Nilgiris, district_Pudukkottai, district_Ramanathapuram, district_Salem, district_Thiruvarur, district_Tiruchirappalli, district_Tiruvannamalai, district_Viluppuram
+
+4. 5-FOLD CROSS-VALIDATION RESULTS (TRAINING SET ONLY)
+----------------------------------------------------------------------
+Random Forest:
+  - CV MAE:  3.8389
+  - CV RMSE: 4.8321
+  - CV R2:   0.8065
+
+XGBoost:
+  - CV MAE:  3.5806
+  - CV RMSE: 4.5031
+  - CV R2:   0.8320
+
+CatBoost:
+  - CV MAE:  3.3213
+  - CV RMSE: 4.1595
+  - CV R2:   0.8566
+
+5. MODEL SELECTION
+----------------------------------------------------------------------
+Selected Model: CatBoost
+Reason: Lowest 5-fold CV RMSE (4.1595) and MAE (3.3213).
+
+6. UNTOUCHED TEST SET EVALUATION
+----------------------------------------------------------------------
+Model: CatBoost
+  - Test MAE:  3.2013
+  - Test RMSE: 4.0385
+  - Test R2:   0.8747
+  - Prediction Range on Test Set: [33.83, 91.36]
+
+7. TOP 10 FEATURE IMPORTANCES
+----------------------------------------------------------------------
+  - execution_risk_num              : 26.3580
+  - need_score                      : 12.3389
+  - budget_per_beneficiary          : 11.2776
+  - need_funding_gap                : 10.9621
+  - beneficiaries_per_lakh          : 10.1832
+  - evidence_quality_num            : 9.7099
+  - existing_csr_funding            : 3.6451
+  - region_type_num                 : 3.4537
+  - experience_risk_interaction     : 2.9881
+  - past_ngo_success_rate           : 2.8223

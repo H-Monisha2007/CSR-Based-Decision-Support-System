@@ -1,0 +1,52 @@
+======================================================================
+IMPACTLENSMAP — DEEP LEARNING MODEL EVALUATION REPORT
+======================================================================
+
+1. MODEL ARCHITECTURE
+----------------------------------------------------------------------
+Type: TensorFlow/Keras MLP (Multi-Layer Perceptron)
+Architecture:
+  Input(20 features)
+  → Dense(128, ReLU) → BatchNorm → Dropout(0.30)
+  → Dense(64, ReLU) → Dropout(0.20)
+  → Dense(32, ReLU)
+  → Dense(1, Sigmoid)
+Optimizer: Adam (lr=0.001)
+Loss: Mean Squared Error
+
+2. DATASET
+----------------------------------------------------------------------
+Total: 800 synthetic CSR project records
+Split: 70% Train / 15% Validation / 15% Test
+Test Set Size: 120 samples
+Target: social_impact_score (0.0 – 1.0)
+
+3. TEST SET EVALUATION METRICS
+----------------------------------------------------------------------
+MAE:  0.043278
+RMSE: 0.053870
+R²:   0.556166
+MSE:  0.002902
+
+4. PREDICTION STATISTICS
+----------------------------------------------------------------------
+Predicted Range: [0.4229, 0.7595]
+Predicted Mean:  0.6008
+Actual Range:    [0.4044, 0.8193]
+Actual Mean:     0.6056
+
+5. RESIDUAL ANALYSIS
+----------------------------------------------------------------------
+Mean Residual:   0.004833
+Std Residual:    0.053653
+Max Abs Error:   0.153110
+
+6. DISCLAIMER
+----------------------------------------------------------------------
+This model was trained on synthetic demonstration data generated for
+prototyping purposes. It does NOT represent real-world CSR statistics.
+Model predictions are decision-support estimates and should NOT be
+treated as guaranteed impact measurements.
+
+The model performance reported here reflects training on synthetic data
+and may differ significantly on real-world CSR datasets.

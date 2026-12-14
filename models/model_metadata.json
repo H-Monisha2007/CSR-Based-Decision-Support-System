@@ -1,0 +1,80 @@
+{
+    "selected_model": "CatBoost",
+    "target": "impact_score",
+    "training_rows": 2400,
+    "test_rows": 600,
+    "feature_count": 38,
+    "feature_names": [
+        "requested_budget",
+        "beneficiaries",
+        "duration_months",
+        "need_score",
+        "existing_csr_funding",
+        "ngo_experience_years",
+        "past_ngo_success_rate",
+        "evidence_quality_num",
+        "execution_risk_num",
+        "region_type_num",
+        "beneficiaries_per_lakh",
+        "budget_per_beneficiary",
+        "experience_risk_interaction",
+        "need_funding_gap",
+        "log_requested_budget",
+        "log_beneficiaries",
+        "sector_Clean Water",
+        "sector_Education",
+        "sector_Environment",
+        "sector_Healthcare",
+        "sector_Rural Development",
+        "sector_Skill Development",
+        "sector_Women Empowerment",
+        "district_Chengalpattu",
+        "district_Chennai",
+        "district_Coimbatore",
+        "district_Cuddalore",
+        "district_Dharmapuri",
+        "district_Madurai",
+        "district_Nagapattinam",
+        "district_Nilgiris",
+        "district_Pudukkottai",
+        "district_Ramanathapuram",
+        "district_Salem",
+        "district_Thiruvarur",
+        "district_Tiruchirappalli",
+        "district_Tiruvannamalai",
+        "district_Viluppuram"
+    ],
+    "removed_leakage_features": [
+        "budget_utilization",
+        "completion_rate",
+        "beneficiary_reach_rate",
+        "impact_score"
+    ],
+    "validation_method": "80/20 split + 5-fold cross-validation",
+    "cross_validation_results": {
+        "Random Forest": {
+            "cv_mae": 3.8389,
+            "cv_rmse": 4.8321,
+            "cv_r2": 0.8065,
+            "training_time_sec": 1.38
+        },
+        "XGBoost": {
+            "cv_mae": 3.5806,
+            "cv_rmse": 4.5031,
+            "cv_r2": 0.832,
+            "training_time_sec": 0.56
+        },
+        "CatBoost": {
+            "cv_mae": 3.3213,
+            "cv_rmse": 4.1595,
+            "cv_r2": 0.8566,
+            "training_time_sec": 1.38
+        }
+    },
+    "test_set_results": {
+        "mae": 3.2013,
+        "rmse": 4.0385,
+        "r2": 0.8747
+    },
+    "training_timestamp": "2026-09-04T09:54:22.346787"
+}
